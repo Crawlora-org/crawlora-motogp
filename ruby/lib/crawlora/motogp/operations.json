@@ -1,0 +1,1056 @@
+{
+  "platform": "motogp",
+  "operationCount": 26,
+  "operationIds": [
+    "motogp-bmw-award",
+    "motogp-categories",
+    "motogp-circuit-poles",
+    "motogp-circuit-records",
+    "motogp-circuit-wins",
+    "motogp-classifications",
+    "motogp-content-categories",
+    "motogp-content-event",
+    "motogp-content-events",
+    "motogp-entry-grid-options",
+    "motogp-entry-list",
+    "motogp-event-files",
+    "motogp-events",
+    "motogp-latest-session",
+    "motogp-next-live-session",
+    "motogp-rider",
+    "motogp-rider-statistics",
+    "motogp-rider-stats",
+    "motogp-riders",
+    "motogp-seasons",
+    "motogp-sessions",
+    "motogp-standings-files",
+    "motogp-starting-grid",
+    "motogp-team",
+    "motogp-teams",
+    "motogp-world-standings"
+  ],
+  "methods": {
+    "bmw_award": "motogp-bmw-award",
+    "categories": "motogp-categories",
+    "circuit_poles": "motogp-circuit-poles",
+    "circuit_records": "motogp-circuit-records",
+    "circuit_wins": "motogp-circuit-wins",
+    "classifications": "motogp-classifications",
+    "content_categories": "motogp-content-categories",
+    "content_events": "motogp-content-events",
+    "content_event": "motogp-content-event",
+    "latest_session": "motogp-latest-session",
+    "next_live_session": "motogp-next-live-session",
+    "entry_list": "motogp-entry-list",
+    "entry_grid_options": "motogp-entry-grid-options",
+    "event_files": "motogp-event-files",
+    "events": "motogp-events",
+    "riders": "motogp-riders",
+    "rider": "motogp-rider",
+    "rider_statistics": "motogp-rider-statistics",
+    "rider_stats": "motogp-rider-stats",
+    "seasons": "motogp-seasons",
+    "sessions": "motogp-sessions",
+    "standings_files": "motogp-standings-files",
+    "starting_grid": "motogp-starting-grid",
+    "teams": "motogp-teams",
+    "team": "motogp-team",
+    "world_standings": "motogp-world-standings"
+  },
+  "operations": {
+    "motogp-bmw-award": {
+      "id": "motogp-bmw-award",
+      "method": "GET",
+      "path": "/motogp/bmw-award",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "season_year",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit native season year; seasons discovery supplies observed years",
+          "in": "query",
+          "name": "season_year",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-categories": {
+      "id": "motogp-categories",
+      "method": "GET",
+      "path": "/motogp/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "season_uuid",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "event_uuid",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Result UUID from the corresponding discovery resource",
+          "in": "query",
+          "name": "season_uuid",
+          "type": "string"
+        },
+        {
+          "description": "Result UUID from the corresponding discovery resource",
+          "in": "query",
+          "name": "event_uuid",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-circuit-poles": {
+      "id": "motogp-circuit-poles",
+      "method": "GET",
+      "path": "/motogp/circuit-poles",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "circuit_uuid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category_name",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "motogp",
+            "moto2",
+            "moto3",
+            "motoe"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native result-circuit UUID from result event metadata",
+          "in": "query",
+          "name": "circuit_uuid",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Native circuit-statistics category name",
+          "enum": [
+            "motogp",
+            "moto2",
+            "moto3",
+            "motoe"
+          ],
+          "in": "query",
+          "name": "category_name",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-circuit-records": {
+      "id": "motogp-circuit-records",
+      "method": "GET",
+      "path": "/motogp/circuit-records",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "circuit_uuid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Result UUID from the corresponding discovery resource",
+          "in": "query",
+          "name": "circuit_uuid",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-circuit-wins": {
+      "id": "motogp-circuit-wins",
+      "method": "GET",
+      "path": "/motogp/circuit-wins",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "circuit_uuid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category_name",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "motogp",
+            "moto2",
+            "moto3",
+            "motoe"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native result-circuit UUID from result event metadata",
+          "in": "query",
+          "name": "circuit_uuid",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Native circuit-statistics category name",
+          "enum": [
+            "motogp",
+            "moto2",
+            "moto3",
+            "motoe"
+          ],
+          "in": "query",
+          "name": "category_name",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-classifications": {
+      "id": "motogp-classifications",
+      "method": "GET",
+      "path": "/motogp/classifications",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "session_uuid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "test",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Result UUID from the corresponding discovery resource",
+          "in": "query",
+          "name": "session_uuid",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": false,
+          "description": "Native test-session flag; defaults to false",
+          "in": "query",
+          "name": "test",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-content-categories": {
+      "id": "motogp-content-categories",
+      "method": "GET",
+      "path": "/motogp/content/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "season_year",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit source year; seasons discovery supplies published choices",
+          "in": "query",
+          "name": "season_year",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-content-events": {
+      "id": "motogp-content-events",
+      "method": "GET",
+      "path": "/motogp/content/events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "season_year",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit source season year",
+          "in": "query",
+          "name": "season_year",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-content-event": {
+      "id": "motogp-content-event",
+      "method": "GET",
+      "path": "/motogp/content/events/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Content-event UUID; not a result-event UUID",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-latest-session": {
+      "id": "motogp-latest-session",
+      "method": "GET",
+      "path": "/motogp/content/sessions/latest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category_legacy_id",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "-1",
+            "1",
+            "2",
+            "3",
+            "5",
+            "7",
+            "8",
+            "9",
+            "10",
+            "19"
+          ]
+        },
+        {
+          "name": "event_kind",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "gp",
+            "test"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native numeric legacy_id from content category catalog",
+          "enum": [
+            -1,
+            1,
+            2,
+            3,
+            5,
+            7,
+            8,
+            9,
+            10,
+            19
+          ],
+          "in": "query",
+          "name": "category_legacy_id",
+          "type": "integer"
+        },
+        {
+          "description": "Optional native sports-event kind",
+          "enum": [
+            "gp",
+            "test"
+          ],
+          "in": "query",
+          "name": "event_kind",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-next-live-session": {
+      "id": "motogp-next-live-session",
+      "method": "GET",
+      "path": "/motogp/content/sessions/next-live",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-entry-list": {
+      "id": "motogp-entry-list",
+      "method": "GET",
+      "path": "/motogp/entries",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "event_uuid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category_uuid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Result-event UUID from entry/grid options or event discovery",
+          "in": "query",
+          "name": "event_uuid",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Result-category UUID from that event's category discovery",
+          "in": "query",
+          "name": "category_uuid",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-entry-grid-options": {
+      "id": "motogp-entry-grid-options",
+      "method": "GET",
+      "path": "/motogp/entry-grid-options/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Content-event UUID from content event discovery; this is a different namespace from result UUIDs",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-event-files": {
+      "id": "motogp-event-files",
+      "method": "GET",
+      "path": "/motogp/event-files",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "event_uuid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category_uuid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Result UUID from the corresponding discovery resource",
+          "in": "query",
+          "name": "event_uuid",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Result UUID from the corresponding discovery resource",
+          "in": "query",
+          "name": "category_uuid",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-events": {
+      "id": "motogp-events",
+      "method": "GET",
+      "path": "/motogp/events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "season_uuid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "is_finished",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Result UUID from the corresponding discovery resource",
+          "in": "query",
+          "name": "season_uuid",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Native selector; omitted, true and false are distinct; true also includes the current weekend",
+          "in": "query",
+          "name": "is_finished",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-riders": {
+      "id": "motogp-riders",
+      "method": "GET",
+      "path": "/motogp/riders",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category_uuid",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Content-category UUID from /motogp/content/categories",
+          "in": "query",
+          "name": "category_uuid",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-rider": {
+      "id": "motogp-rider",
+      "method": "GET",
+      "path": "/motogp/riders/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Riders API rider UUID from /motogp/riders",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-rider-statistics": {
+      "id": "motogp-rider-statistics",
+      "method": "GET",
+      "path": "/motogp/riders/{id}/statistics",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric rider legacy_id from /motogp/riders",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-rider-stats": {
+      "id": "motogp-rider-stats",
+      "method": "GET",
+      "path": "/motogp/riders/{id}/stats",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric rider legacy_id from /motogp/riders",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-seasons": {
+      "id": "motogp-seasons",
+      "method": "GET",
+      "path": "/motogp/seasons",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-sessions": {
+      "id": "motogp-sessions",
+      "method": "GET",
+      "path": "/motogp/sessions",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "event_uuid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category_uuid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Result UUID from the corresponding discovery resource",
+          "in": "query",
+          "name": "event_uuid",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Result UUID from the corresponding discovery resource",
+          "in": "query",
+          "name": "category_uuid",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-standings-files": {
+      "id": "motogp-standings-files",
+      "method": "GET",
+      "path": "/motogp/standings-files",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "season_uuid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category_uuid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Result UUID from the corresponding discovery resource",
+          "in": "query",
+          "name": "season_uuid",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Result UUID from the corresponding discovery resource",
+          "in": "query",
+          "name": "category_uuid",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-starting-grid": {
+      "id": "motogp-starting-grid",
+      "method": "GET",
+      "path": "/motogp/starting-grid",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "season_year",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "shortname",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category_name",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native season_year from entry/grid options",
+          "in": "query",
+          "name": "season_year",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Exact native GP event shortname, up to four characters, from entry/grid options",
+          "in": "query",
+          "name": "shortname",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Exact native category label from the same starting_grid option tuple",
+          "in": "query",
+          "name": "category_name",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-teams": {
+      "id": "motogp-teams",
+      "method": "GET",
+      "path": "/motogp/teams",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "season_year",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "category_uuid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit source season year",
+          "in": "query",
+          "name": "season_year",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Content-category UUID from /motogp/content/categories for the same season_year",
+          "in": "query",
+          "name": "category_uuid",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-team": {
+      "id": "motogp-team",
+      "method": "GET",
+      "path": "/motogp/teams/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Riders API team UUID from /motogp/teams",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "motogp-world-standings": {
+      "id": "motogp-world-standings",
+      "method": "GET",
+      "path": "/motogp/world-standings",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "team",
+            "constructor",
+            "rider"
+          ]
+        },
+        {
+          "name": "season_uuid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category_uuid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native standings entity",
+          "enum": [
+            "team",
+            "constructor",
+            "rider"
+          ],
+          "in": "query",
+          "name": "type",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Result-season UUID from seasons discovery",
+          "in": "query",
+          "name": "season_uuid",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Result-category UUID from categories for the same season",
+          "in": "query",
+          "name": "category_uuid",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
